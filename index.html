@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Sport Nutrition Shop</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("https://images.unsplash.com/photo-1558611848-73f7eb4001a1");
+    background-size: cover;
+    background-position: center;
+}
+
+/* HEADER */
+header {
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+nav ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+nav ul li a {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* CART ICON */
+#cart-icon {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* CONTAINER */
+.container {
+    text-align: center;
+    margin: 30px auto;
+}
+
+/* CATEGORIES */
+.categories button {
+    margin: 10px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: #00ff88;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.categories button:hover {
+    transform: scale(1.1);
+}
+
+/* PRODUCTS */
+.products {
+    margin-top: 30px;
+}
+.product {
+    display: inline-block;
+    width: 220px;
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+    margin: 15px;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    vertical-align: top;
+}
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #00ff88;
+}
+.product img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain; /* Важно: полностью помещается */
+    background: #222;
+    border-radius: 8px;
+    padding: 5px;
+}
+.price {
+    color: #00ff88;
+    font-weight: bold;
+    margin: 5px 0;
+}
+.product button {
+    margin: 5px 5px 0 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 20px;
+    background: #00ff88;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.product button:hover {
+    background: #00cc66;
+}
+
+/* CART */
+#cart {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    width: 280px;
+    background: rgba(0,0,0,0.9);
+    padding: 15px;
+    border-radius: 12px;
+    display: none;
+    z-index: 1000;
+}
+#cart h3 {
+    margin-top: 0;
+    text-align: center;
+}
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.1);
+    padding: 5px 8px;
+    border-radius: 8px;
+}
+.cart-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain; /* Полностью помещается */
+    border-radius: 6px;
+    margin-right: 10px;
+}
+.cart-item div {
+    flex-grow: 1;
+    margin-left: 5px;
+}
+.cart-item button {
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+/* CONTACTS */
+#contacts {
+    display: none;
+    background: rgba(0,0,0,0.7);
+    padding: 30px;
+    border-radius: 12px;
+    width: 60%;
+    margin: 30px auto;
+}
+#contacts input, #contacts textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+#contacts button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #00ff88;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    background: rgba(0,0,0,0.7);
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>SPORT NUTRITION</h1>
+    <nav>
+        <ul>
+            <li><a onclick="showHome()">🏠 Главная</a></li>
+            <li><a onclick="showHome()">📦 Каталог</a></li>
+            <li><a onclick="showContacts()">📞 Помощь</a></li>
+        </ul>
+    </nav>
+    <div id="cart-icon" onclick="toggleCart()">🛒</div>
+</header>
+
+<div id="cart">
+    <h3>Корзина</h3>
+    <div id="cart-items"></div>
+    <div id="cart-total">Итого: 0 ₸</div>
+</div>
+
+<div class="container" id="catalog">
+    <div class="categories">
+        <button onclick="showCategory('protein')">💪 Протеин</button>
+        <button onclick="showCategory('creatine')">⚡ Креатин</button>
+        <button onclick="showCategory('bcaa')">🔥 BCAA</button>
+    </div>
+
+    <div class="products">
+        <div class="product protein">
+            <img src="https://ir.ozone.ru/s3/multimedia-1-2/c1000/7488245306.jpg" alt="Whey Protein">
+            <h3>Whey Protein</h3>
+            <p class="price" data-price="12000">12 000 ₸</p>
+            <button onclick="addToCart(0)">В корзину</button>
+        </div>
+        <div class="product protein">
+            <img src="https://m.media-amazon.com/images/I/71g532r7GpL._AC_UF1000,1000_QL80_.jpg" alt="Mass Gainer">
+            <h3>Mass Gainer</h3>
+            <p class="price" data-price="14500">14 500 ₸</p>
+            <button onclick="addToCart(1)">В корзину</button>
+        </div>
+        <div class="product creatine">
+            <img src="https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/cgn/cgn02283/g/42.jpg" alt="Creatine">
+            <h3>Creatine Monohydrate</h3>
+            <p class="price" data-price="8500">8 500 ₸</p>
+            <button onclick="addToCart(2)">В корзину</button>
+        </div>
+        <div class="product bcaa">
+            <img src="https://shop-atlet.ru/wa-data/public/shop/products/42/83/18342/images/13969/13969.440@2x.jpg" alt="BCAA">
+            <h3>BCAA 2:1:1</h3>
+            <p class="price" data-price="9000">9 000 ₸</p>
+            <button onclick="addToCart(3)">В корзину</button>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="contacts">
+    <h2>Связаться с нами</h2>
+    <p>📞 Телефон: +7 (777) 123-45-67</p>
+    <p>💬 WhatsApp: +7 (777) 123-45-67</p>
+    <p>📧 Email: sportshop@mail.kz</p>
+</div>
+
+<footer>
+    
+</footer>
+
+<script>
+let cart = [];
+let totalPrice = 0;
+
+function showHome(){
+    document.getElementById('catalog').style.display='block';
+    document.getElementById('contacts').style.display='none';
+    showAll();
+}
+
+function showContacts(){
+    document.getElementById('catalog').style.display='none';
+    document.getElementById('contacts').style.display='block';
+}
+
+function showAll(){
+    document.querySelectorAll('.product').forEach(p=>p.style.display='inline-block');
+}
+
+function showCategory(category){
+    document.querySelectorAll('.product').forEach(p=>{
+        p.style.display=p.classList.contains(category)?'inline-block':'none';
+    });
+}
+
+function toggleCart(){
+    const cartDiv = document.getElementById('cart');
+    cartDiv.style.display = cartDiv.style.display === 'none' ? 'block' : 'none';
+}
+
+function addToCart(index){
+    const products = document.querySelectorAll('.product');
+    const product = products[index];
+    const name = product.querySelector('h3').innerText;
+    const price = parseInt(product.querySelector('.price').dataset.price);
+    const imgSrc = product.querySelector('img').src;
+
+    cart.push({name, price, imgSrc});
+    totalPrice += price;
+    updateCart();
+}
+
+function removeFromCart(index){
+    totalPrice -= cart[index].price;
+    cart.splice(index,1);
+    updateCart();
+}
+
+function updateCart(){
+    const container=document.getElementById('cart-items');
+    container.innerHTML='';
+    cart.forEach((item, i)=>{
+        const div=document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML=`
+            <img src="${item.imgSrc}" alt="">
+            <div>${item.name} - ${item.price} ₸</div>
+            <button onclick="removeFromCart(${i})">✖</button>
+        `;
+        container.appendChild(div);
+    });
+    document.getElementById('cart-total').innerText='Итого: '+totalPrice+' ₸';
+}
+</script>
+
+</body>
+</html>
+
